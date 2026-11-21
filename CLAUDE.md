@@ -8,8 +8,8 @@ Maps for game-murder-mystery as JSON documents (`"kind": "murder_map"`), the sib
 - `maps/README.md`: the mapper's copy of the format.
 - `tools/build_maps.py`: the library half (the `Map` class, walls and doors, rooms, stairs, slabs, toy and spawn settling, furnishing helpers), copied from hide-n-seek-maps' builder, then this repository's own half: `DUSK`, `D`, `W`, `lit`, `mansion()`, `motel()`, `TOY_PLANS`, `MAPS`.
 - `tools/prop_sizes.json`: prop sizes and resting tops, copied from the game's catalogue by `--sync-sizes`. Props must use ids in it.
-- `tools/import_bsp.py`: the BSP adapter (copied from hide-n-seek-maps' importer, trimmed to one `players` group; the reader is dot-map-convert, never a copy). Its output is kept in `maps/` and named in `build_maps.IMPORTED`; reruns reproduce it from the command in the README.
-- `project.godot`, `.github/workflows`: the pack that dot-bootstrap links into the game and the release that publishes it.
+- `tools/import_bsp.py`: the BSP adapter (copied from hide-n-seek-maps' importer, trimmed to one `players` group; the reader is gs-map-convert, never a copy). Its output is kept in `maps/` and named in `build_maps.IMPORTED`; reruns reproduce it from the command in the README.
+- `project.godot`, `.github/workflows`: the pack that gs-bootstrap links into the game and the release that publishes it.
 
 ## Commands
 
@@ -44,4 +44,4 @@ Python only; no `heavy` needed. The game's own map check (in game-murder-mystery
 
 ## Ambience level
 
-Every document carries `"ambient": {"level": n, "lively": true}` for dot-audio's `GSAmbienceDirector` (`level` multiplies the stock bed, 1.0 unchanged; `lively` lets the birdsong bed play): interiors 0.6-0.9, the factory 1.0, grounds 1.3, and `lively` only on the estate and the open yard. The table is `AMBIENT` in `tools/build_maps.py`, which writes it into built documents; `tools/build_maps.py --ambient` patches the imported ones, so a new map adds a row there.
+Every document carries `"ambient": {"level": n, "lively": true}` for gs-audio's `GSAmbienceDirector` (`level` multiplies the stock bed, 1.0 unchanged; `lively` lets the birdsong bed play): interiors 0.6-0.9, the factory 1.0, grounds 1.3, and `lively` only on the estate and the open yard. The table is `AMBIENT` in `tools/build_maps.py`, which writes it into built documents; `tools/build_maps.py --ambient` patches the imported ones, so a new map adds a row there.

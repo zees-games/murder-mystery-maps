@@ -47,7 +47,7 @@ python3 tools/build_maps.py --check        # exit 1 if a file differs from the b
 python3 tools/build_maps.py --sync-sizes   # copy prop sizes from ../game-murder-mystery
 ```
 
-Converted maps come from `tools/import_bsp.py`, which reads through dot-map-convert (cloned beside this repository, or set `DOTBSP_PATH`). Each converted file is written once and kept; `--check` only requires that it exists. The importer takes lighting, fog, sky and ambient sound from the author's file, but never the author's art or audio. The exact command for each map is in [docs/import-notes.md](docs/import-notes.md).
+Converted maps come from `tools/import_bsp.py`, which reads through gs-map-convert (cloned beside this repository, or set `GSBSP_PATH`). Each converted file is written once and kept; `--check` only requires that it exists. The importer takes lighting, fog, sky and ambient sound from the author's file, but never the author's art or audio. The exact command for each map is in [docs/import-notes.md](docs/import-notes.md).
 
 Ground that is a displacement in the source map becomes a `terrain` heightfield. `--graft-terrain=<map.json>` swaps one into a committed map and keeps every other box, prop and hand edit.
 

@@ -474,12 +474,12 @@ class Map:
     # --- Toys ----------------------------------------------------------------------
 
     def toy(self, tid, x, z, yaw=0.0, y=0.0, links=None, on=None, near=4.0, group=None):
-        """One of dot-props' toys (a beach ball, a swing, a switch...), placed by id. Settled
+        """One of gs-props' toys (a beach ball, a swing, a switch...), placed by id. Settled
         at build (`_settle_toys`) to the nearest clear, floored spot within `near` metres, so a
         hint in the right part of the map is enough. Returns its index, which a switch's
         `links` names."""
         if tid not in TOYS:
-            raise SystemExit("%s: no toy called %s (dot-props' stock: %s)" % (self.doc["id"], tid, ", ".join(sorted(TOYS))))
+            raise SystemExit("%s: no toy called %s (gs-props' stock: %s)" % (self.doc["id"], tid, ", ".join(sorted(TOYS))))
         t = {"toy": tid, "at": v3(x, y, z)}
         if yaw:
             t["yaw"] = r(yaw)

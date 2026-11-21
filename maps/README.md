@@ -38,9 +38,9 @@ Every length is metres, every angle degrees, every time seconds. A position is `
 - `round_seconds`: how long this map's rounds last; 0 is the server's own, and the server's is always the ceiling.
 - `kill_y`: anybody below it has fallen. Put it under anything a player could fall off.
 - `environment`: every field is optional. `fog` is a density; 0.0025 is a light haze over a big outdoor map, and 0.008 already hides everything past forty metres. The shipped maps are dusk but readable: keep `ambient_energy` near 0.45 and fog under 0.002.
-- `environment` may also carry the map's own fog, in metres: `fog_colour`, `fog_start`, `fog_end` and `fog_max` (the most opaque it gets, 0 to 1), which replaces the haze every map has by default and is written through dot-lighting. The horizon `sky_horizon` should be the fog's colour, since distance fades into the sky. `ambient` tints the shade a quarter of the way.
-- `weather` (optional): a dot-weather document (`{"seed": 1, "precipitation": {"kind": "snow", "density": 1.6, "colour": [1, 1, 1], "volumes": [{"min": [x, y, z], "max": [x, y, z]}]}}`), drawn by dot-fx in those boxes only, so nothing falls indoors. It is parsed by dot-weather's own rules; an unknown key refuses the map.
-- `ambience` (optional): the bed under the map outdoors, and `ambience_indoor` the one under any ceiling. One of dot-audio's stock beds (all CC0): `amb_wind`, `amb_outdoor`, `amb_night`, `amb_city`, `amb_indoor`, `amb_eerie`, `amb_industrial`, `amb_cave`, `amb_rain`.
+- `environment` may also carry the map's own fog, in metres: `fog_colour`, `fog_start`, `fog_end` and `fog_max` (the most opaque it gets, 0 to 1), which replaces the haze every map has by default and is written through gs-lighting. The horizon `sky_horizon` should be the fog's colour, since distance fades into the sky. `ambient` tints the shade a quarter of the way.
+- `weather` (optional): a gs-weather document (`{"seed": 1, "precipitation": {"kind": "snow", "density": 1.6, "colour": [1, 1, 1], "volumes": [{"min": [x, y, z], "max": [x, y, z]}]}}`), drawn by gs-fx in those boxes only, so nothing falls indoors. It is parsed by gs-weather's own rules; an unknown key refuses the map.
+- `ambience` (optional): the bed under the map outdoors, and `ambience_indoor` the one under any ceiling. One of gs-audio's stock beds (all CC0): `amb_wind`, `amb_outdoor`, `amb_night`, `amb_city`, `amb_indoor`, `amb_eerie`, `amb_industrial`, `amb_cave`, `amb_rain`.
 
 ## Boxes
 
@@ -51,7 +51,7 @@ The building: floors, walls, ceilings, roofs, glass, a pool, a painted line.
 ```
 
 - `at` is the box's **centre**; `size` is its width, height and depth before `yaw` turns it.
-- `mat` is one of: `wood_floor`, `parquet`, `gym`, `tile`, `tile_check`, `tile_small`, `carpet`, `paint`, `plaster`, `ceiling`, `brick`, `stone`, `concrete`, `sidewalk`, `asphalt`, `grass`, `snow`, `dirt`, `sand`, `rubber`, `roof`, `wood`, `metal`, `locker`, `chalkboard`, `whiteboard`, `glass`, `water`, `line`, `hedge`, `fabric`, `flat`, and the photographed generic ids a converted map uses (the ids of dot-map's `source_textures.tsv`): `plaster_painted`, `plaster_worn`, `wallpaper`, `brick_red`, `stone_wall`, `wood_planks`, `tile_floor`, `tile_wall`, `roof_tiles`, `mud`, `door_wood`. In the game `wood_floor`, `parquet`, `carpet`, `concrete`, `ceiling`, `snow`, `grass` and `metal` are photographs too. An unknown name is drawn as `flat`. Textures are laid in world space, so two boxes of the same material meet without a seam.
+- `mat` is one of: `wood_floor`, `parquet`, `gym`, `tile`, `tile_check`, `tile_small`, `carpet`, `paint`, `plaster`, `ceiling`, `brick`, `stone`, `concrete`, `sidewalk`, `asphalt`, `grass`, `snow`, `dirt`, `sand`, `rubber`, `roof`, `wood`, `metal`, `locker`, `chalkboard`, `whiteboard`, `glass`, `water`, `line`, `hedge`, `fabric`, `flat`, and the photographed generic ids a converted map uses (the ids of gs-map's `source_textures.tsv`): `plaster_painted`, `plaster_worn`, `wallpaper`, `brick_red`, `stone_wall`, `wood_planks`, `tile_floor`, `tile_wall`, `roof_tiles`, `mud`, `door_wood`. In the game `wood_floor`, `parquet`, `carpet`, `concrete`, `ceiling`, `snow`, `grass` and `metal` are photographs too. An unknown name is drawn as `flat`. Textures are laid in world space, so two boxes of the same material meet without a seam.
 - `tint` multiplies the material's colour.
 - `"solid": false` for anything a player walks through: water, a painted line, a light's glow.
 - `"visible": false` for a collider with nothing drawn: an invisible wall at the edge of the map.
@@ -108,13 +108,13 @@ game-murder-mystery's map check swings every door both ways it can go and fails 
 ]
 ```
 
-Things players play with, from dot-props' toy catalogue: `beach_ball`, `football`, `bowling_ball`, `bowling_pin`, `barrel`, `tyre`, `punching_bag`, `swing`, `seesaw`, `merry_go_round`, `wobbly_platform`, `trampoline`, `bounce_pad`, `light_switch`, `lamp_post`, `fountain`, `horn`, `bell`. The server simulates them and every client sees them where the server has them. At most 48 on a map.
+Things players play with, from gs-props' toy catalogue: `beach_ball`, `football`, `bowling_ball`, `bowling_pin`, `barrel`, `tyre`, `punching_bag`, `swing`, `seesaw`, `merry_go_round`, `wobbly_platform`, `trampoline`, `bounce_pad`, `light_switch`, `lamp_post`, `fountain`, `horn`, `bell`. The server simulates them and every client sees them where the server has them. At most 48 on a map.
 
 - `at` is the middle of the toy's foot on the floor; `yaw` turns it (a swing's bar runs along its x; a bounce pad throws along its +z, where its arrow points).
 - `links` (a switch only): the indexes in this list of the toys it turns on and off. `on` starts a lamp or a fountain off or on.
 - A ball, a pin, a barrel or a tyre is pushed by whoever walks into it, and is no wall: nobody can be stuck on one. Everything else is solid, and the stand-ins' walkable mesh goes round it.
 - Every toy goes home at the start of a round.
-- A toy the server's dot-props does not have is left out (and the server's map listing says so); the map still plays.
+- A toy the server's gs-props does not have is left out (and the server's map listing says so); the map still plays.
 - Keep a trampoline seven metres clear and a bounce pad's landing seven metres clear along its arrow: a trampoline throws a person 2.3 m up, so beside a low roof it would put them somewhere the map meant to be reached another way, or not at all.
 
 In the builder, `m.toy("swing", x, z, yaw)` places one and moves it to the nearest clear, floored spot within `near` metres (it stops the build when there is none); `lamps_on_a_switch(m, lamps, switch)` lights a path. Each map's toys are its own `toys_<map>` function, near the end of the builder. `tools/build_maps.py --spots mm_motel` prints a plan of the open floor to choose from.
