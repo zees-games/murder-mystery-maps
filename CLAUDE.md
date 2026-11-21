@@ -44,4 +44,4 @@ Python only; no `heavy` needed. The game's own map check (in game-murder-mystery
 
 ## Ambience level
 
-Every document carries `"ambient": {"level": n, "lively": true}` for dot-audio's `DotAmbienceDirector` (`level` multiplies the stock bed, 1.0 unchanged; `lively` lets the birdsong bed play): interiors 0.6-0.9, the factory 1.0, grounds 1.3, and `lively` only on the estate and the open yard. The table is `AMBIENT` in `tools/build_maps.py`, which writes it into built documents; `tools/build_maps.py --ambient` patches the imported ones, so a new map adds a row there.
+Every document carries `"ambient": {"level": n, "lively": true}` for dot-audio's `GSAmbienceDirector` (`level` multiplies the stock bed, 1.0 unchanged; `lively` lets the birdsong bed play): interiors 0.6-0.9, the factory 1.0, grounds 1.3, and `lively` only on the estate and the open yard. The table is `AMBIENT` in `tools/build_maps.py`, which writes it into built documents; `tools/build_maps.py --ambient` patches the imported ones, so a new map adds a row there.
