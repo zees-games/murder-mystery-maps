@@ -1,3 +1,5 @@
+<p align="right"><a href="../README.md">← Back to README</a></p>
+
 # Import notes
 
 The importer command and choices used for each converted map. Maintainer notes; the README has the credits table. The flags are also in `tools/ports.txt`.
